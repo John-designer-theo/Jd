@@ -2,6 +2,7 @@
  "type": "object",
  "required": [
   "contact",
+  "quick",
   "folders",
   "projects",
   "services",
@@ -62,6 +63,18 @@
    "additionalProperties": {
     "type": "string",
     "pattern": "^assets/"
+   }
+  },
+  "quick": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "title",
+     "line",
+     "go",
+     "req"
+    ]
    }
   }
  }

@@ -37,11 +37,15 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(contact.subject)}`;
 $$('[data-email]').forEach(a => { a.href = mailto; });
 $$('.address').forEach(el => { el.textContent = EMAIL; });
 $('.ph').textContent = contact.phoneLabel;
-$('[data-whatsapp]').href = `https://wa.me/${PHONE.replace(/\D/g, '')}?text=${encodeURIComponent(contact.whatsappText)}`;
+$$('[data-whatsapp]').forEach(a => { a.href = `https://wa.me/${PHONE.replace(/\D/g, '')}?text=${encodeURIComponent(contact.whatsappText)}`; });
 {
   $('#mailbox [name="subject"]').value = contact.subject;
   $('#gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}&su=${encodeURIComponent(contact.subject)}`;
 }
+
+/* Service strip: each card opens matching work or preselects the brief builder */
+$('#quick').innerHTML = PORTFOLIO_DATA.quick.map(s => `<article><h3>${esc(s.title)}</h3><p>${esc(s.line)}</p>
+  <div class="row"><a href="#work" data-go="${s.go}">See this work</a><button type="button" class="ghost" data-req="${s.req}">Request this</button></div></article>`).join('');
 
 /* Folder cards */
 $('.folders').innerHTML = G.map(g => {

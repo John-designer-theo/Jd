@@ -26,6 +26,10 @@ assets/og-image.jpg (1200x630), your real site URL in index.html, real photograp
 The Download PDF button serves `assets/John-Designs-portfolio-archive-portal_3.pdf`. To update it, replace that file (same name) and
 update the page count and size in `index.html` and `src/i18n.js`.
 
+## Committing the PDF
+`assets/John-Designs-portfolio-archive-portal_3.pdf` is over GitHub’s 25 MiB browser-upload limit. Add it with git or GitHub Desktop, not Git LFS
+(GitHub Pages does not serve LFS files).
+
 ## Data sync rule
 Edit only src/data/portfolio.js, src/data/assets.js and src/i18n.js. `node tools/build-data.mjs`
 writes backend/generated/ (wrangler runs it on dev and deploy); add `--check` in CI.

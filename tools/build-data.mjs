@@ -12,6 +12,11 @@ const assets = get(read('src/data/assets.js'), 'ASSETS');
 const data = get(read('src/data/portfolio.js'), 'PORTFOLIO_DATA');
 data.services = get(line('CAT'), 'CAT').map(([name, options]) => ({ name, options }));
 data.assets = assets;
+// The service strip must point at real folders, tabs and catalog entries.
+for (const q of data.quick) {
+  const [key, tab] = q.go.split(':'), folder = data.folders.find(f => f.key === key);
+  if (!folder || (tab && !data.projects.some(p => p.folder === key && p.tab === tab)) || !data.services[q.req]) throw new Error(`bad quick entry: ${q.title}`);
+}
 for (const f of Object.values(assets)) readFileSync(new URL(f, root));
 const out = { 'portfolio.json': data, 'i18n.json': { ar: get(line('AR'), 'AR'), fr: get(line('FR'), 'FR') } };
 mkdirSync(new URL('backend/generated/', root), { recursive: true });

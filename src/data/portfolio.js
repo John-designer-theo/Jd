@@ -13,6 +13,13 @@ const PORTFOLIO_DATA = {
     whatsappText: "Hi John, I saw your portfolio and would like to work with you!"
   },
   yearsExperience: "4.5+",
+  /* Four-card service strip. go = folder[:tab]; req = index in CAT (src/i18n.js). */
+  quick: [
+    {"title": "Identity and logos", "line": "Logo systems, colour, type and guidelines.", "go": "brand", "req": 0},
+    {"title": "Social and campaigns", "line": "Key visuals, ads and content templates.", "go": "social", "req": 2},
+    {"title": "Packaging and print", "line": "Boxes, labels and print-ready files.", "go": "pack", "req": 1},
+    {"title": "Video and photography", "line": "Edits, colour grading, shoots and retouching.", "go": "more:video", "req": 5}
+  ],
   folders: [
     {"key": "brand", "name": "Brand Identity", "description": "Full visual identities: logos, colour, type, stationery and applications.", "covers": ["assets/kova-roasters.webp", "assets/oud-musk.webp", "assets/vertex-signage.webp"], "tabs": [["systems", "Identity systems"], ["studies", "Concepts & studies"]]},
     {"key": "logo", "name": "Logo Design", "description": "Wordmarks, symbols and monograms shown on stationery, signage, labels and seals.", "covers": ["assets/harbor-pine-1.svg", "assets/kestrel-2.svg", "assets/ember-oak-2.svg"], "tabs": [["wordmark", "Wordmarks"], ["symbol", "Symbols & Monograms"]]},
